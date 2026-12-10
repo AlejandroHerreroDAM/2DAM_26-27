@@ -1,0 +1,43 @@
+package dao.model;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+@Data
+@NoArgsConstructor
+@Entity
+@Table(name = "user_login", schema = "alejandroherrero_hospital")
+public class Credential {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "user_id")
+    private int userId;
+
+    @Column(name = "username", nullable = false, length = 50)
+    private String username;
+
+    @Column(name = "password", nullable = false, length = 100)
+    private String password;
+
+    @Column(name = "patient_id", insertable = false, updatable = false)
+    private int patientId;
+
+    @Column(name = "doctor_id")
+    private int doctorId;
+
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "patient_id", unique = true)
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
+    private Patient patient;
+
+    public Credential(int userId, String username, String password, int patientId, int doctorId) {
+        this.userId = userId;
+        this.username = username;
+        this.password = password;
+        this.patientId = patientId;
+        this.doctorId = doctorId;
+    }
+
+
+}
