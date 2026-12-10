@@ -25,21 +25,7 @@ public class Configuration {
     }
 
     public String getProperty(String clave) {
-        if ("user_name".equals(clave)) {
-            return requiredEnvironmentVariable("HOSPITAL_DB_USER");
-        }
-        if ("password".equals(clave)) {
-            return requiredEnvironmentVariable("HOSPITAL_DB_PASSWORD");
-        }
         return p.getProperty(clave);
-    }
-
-    private String requiredEnvironmentVariable(String name) {
-        String value = System.getenv(name);
-        if (value == null || value.isBlank()) {
-            throw new IllegalStateException("Environment variable " + name + " must be set");
-        }
-        return value;
     }
 
 }

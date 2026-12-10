@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name">ExamenRecyclerAlejandro</string>
+    <string name="APPTITLE">Gestión de alumnos</string>
+    <string name="LISTATITLE">Lista de alumnos (5)</string>
+    <string name="ADDTITLE">Añadir nuevo alumno</string>
+    <string name="NOMBRETITLE">Nombre</string>
+    <string name="NOMBRE_TEXTFIELD">Nombre del alumno</string>
+    <string name="APELLIDOS_TEXTFIELD">Apellidos</string>
+    <string name="APELLIDOS_TITLE">Apellidos del alumno</string>
+    <string name="CURSO_TITLE">Curso</string>
+    <string name="CURSO_TEXTFIELD">1º DAM</string>
+    <string name="EDAD_TITLE">Edad</string>
+    <string name="EDAD_TEXTFIELD">Edad</string>
+    <string name="EMAIL_TITLE">Email</string>
+    <string name="EMAIL_TEXTFIELD">correo@ejemplo.es</string>
+    <string name="ACTIVO_TITLE">Activo</string>
+    <string name="ACTIVO_CHECKBOX">Alumno activo</string>
+    <string name="ADD_BUTTON">Añadir alumno</string>
+    <string name="DELETE_BUTTON">Borrar alumno seleccionado</string>
+    <string name="TVNOMBRE">Nombre</string>
+    <string name="TVAPELLIDOS">Apellidos</string>
+    <string name="TVCURSO">Curso</string>
+    <string name="TVEDAD">Edad</string>
+    <string name="TVCORREO">Correo</string>
+    <string name="TVACTIVO">Activo</string>
+</resources>

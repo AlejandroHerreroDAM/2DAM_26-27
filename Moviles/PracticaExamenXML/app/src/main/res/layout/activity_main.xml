@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.main.MainActivity">
+
+    <Button
+        android:id="@+id/buttonMenu"
+        style="?attr/materialIconButtonFilledStyle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:icon="@drawable/icono"
+        app:iconGravity="textStart"
+        app:iconSize="40dp"
+        app:layout_constraintBottom_toTopOf="@+id/filaSuperior"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/textTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/APPTITLE"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@+id/filaSuperior"
+        app:layout_constraintStart_toEndOf="@+id/buttonMenu"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/textTitleLista"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/LISTATITLE"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="@+id/marginStart"
+        app:layout_constraintTop_toTopOf="@+id/filaSuperior" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/listado"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toTopOf="@+id/filaFormulario"
+
+
+        app:layout_constraintEnd_toStartOf="@+id/marginEnd"
+        app:layout_constraintStart_toStartOf="@+id/marginStart"
+        app:layout_constraintTop_toBottomOf="@+id/textTitleLista" />
+
+    <Button
+        android:id="@+id/buttonAddTitle"
+        style="?attr/materialIconButtonFilledStyle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:icon="@drawable/icono"
+        app:iconGravity="textStart"
+        app:iconSize="25dp"
+        app:layout_constraintBottom_toTopOf="@+id/filaAddTitle"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintStart_toStartOf="@+id/marginStart"
+        app:layout_constraintTop_toTopOf="@+id/filaFormulario" />
+
+    <TextView
+        android:id="@+id/textAddTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/ADDTITLE"
+        android:textColor="@color/design_default_color_primary"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@+id/filaAddTitle"
+        app:layout_constraintStart_toEndOf="@+id/buttonAddTitle"
+        app:layout_constraintTop_toTopOf="@+id/filaFormulario" />
+
+    <!-- NOMBRE -->
+    <TextView
+        android:id="@+id/textTitleNombre"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/NOMBRETITLE"
+        android:textSize="15sp"
+
+        app:layout_constraintStart_toStartOf="@+id/marginStart"
+        app:layout_constraintTop_toTopOf="@+id/filaAddTitle" />
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/TextFieldName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="@string/NOMBRE_TEXTFIELD"
+        app:layout_constraintEnd_toStartOf="@+id/verticalMiddle"
+        app:layout_constraintStart_toStartOf="@+id/marginStart"
+        app:layout_constraintTop_toBottomOf="@+id/textTitleNombre">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- APELLIDOS -->
+    <TextView
+        android:id="@+id/textTitleApellidos"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/APELLIDOS_TEXTFIELD"
+        android:textSize="15sp"
+
+        app:layout_constraintStart_toStartOf="@+id/verticalMiddle"
+        app:layout_constraintTop_toBottomOf="@+id/buttonAddTitle" />
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/TextFieldApellidos"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="@string/APELLIDOS_TITLE"
+        app:layout_constraintBottom_toBottomOf="@+id/TextFieldName"
+        app:layout_constraintEnd_toStartOf="@+id/marginEnd"
+        app:layout_constraintStart_toEndOf="@+id/TextFieldName"
+        app:layout_constraintTop_toBottomOf="@+id/textTitleNombre">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- CURSO -->
+    <TextView
+        android:id="@+id/textTitleCurso"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/CURSO_TITLE"
+        android:textSize="15sp"
+
+        app:layout_constraintStart_toStartOf="@+id/marginStart"
+        app:layout_constraintTop_toBottomOf="@+id/TextFieldName" />
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/TextFieldCurso"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="@string/CURSO_TEXTFIELD"
+        app:layout_constraintEnd_toStartOf="@+id/verticalMiddle"
+        app:layout_constraintStart_toStartOf="@+id/marginStart"
+        app:layout_constraintTop_toBottomOf="@+id/textTitleCurso">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- EDAD -->
+    <TextView
+        android:id="@+id/textTitleEdad"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/EDAD_TITLE"
+        android:textSize="15sp"
+
+        app:layout_constraintStart_toStartOf="@+id/verticalMiddle"
+        app:layout_constraintTop_toTopOf="@+id/textTitleCurso" />
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/TextFieldEdad"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="@string/EDAD_TEXTFIELD"
+        app:layout_constraintBottom_toBottomOf="@+id/TextFieldCurso"
+        app:layout_constraintEnd_toStartOf="@+id/marginEnd"
+        app:layout_constraintStart_toEndOf="@+id/TextFieldName"
+        app:layout_constraintTop_toTopOf="@+id/TextFieldCurso">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- EMAIL -->
+    <TextView
+        android:id="@+id/textTitleEmail"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/EMAIL_TITLE"
+        android:textSize="15sp"
+
+        app:layout_constraintStart_toStartOf="@+id/marginStart"
+        app:layout_constraintTop_toBottomOf="@+id/TextFieldCurso" />
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/TextFieldEmail"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="@string/EMAIL_TEXTFIELD"
+        app:layout_constraintEnd_toStartOf="@+id/verticalMiddle"
+        app:layout_constraintStart_toStartOf="@+id/marginStart"
+        app:layout_constraintTop_toBottomOf="@+id/textTitleEmail">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- ACTIVO -->
+    <TextView
+        android:id="@+id/textTitleActivo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/ACTIVO_TITLE"
+        android:textSize="15sp"
+
+        app:layout_constraintStart_toStartOf="@+id/verticalMiddle"
+        app:layout_constraintTop_toTopOf="@+id/textTitleEmail" />
+
+    <CheckBox
+        android:id="@+id/checkbox_child_1"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/ACTIVO_CHECKBOX"
+        app:layout_constraintBottom_toBottomOf="@+id/TextFieldEmail"
+        app:layout_constraintStart_toStartOf="@+id/textTitleActivo"
+        app:layout_constraintTop_toTopOf="@+id/TextFieldEmail" />
+
+    <Button
+        android:id="@+id/buttonAddAction"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:checkable="true"
+        android:text="@string/ADD_BUTTON"
+        app:layout_constraintBottom_toTopOf="@+id/filaInferior"
+        app:layout_constraintEnd_toStartOf="@+id/marginEnd" />
+
+    <Button
+        android:id="@+id/buttonDeleteAction"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:checkable="true"
+        android:backgroundTint="@color/deleteColor"
+        android:text="@string/DELETE_BUTTON"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/marginEnd"
+        app:layout_constraintStart_toStartOf="@+id/marginStart"
+        app:layout_constraintTop_toTopOf="@+id/filaInferior" />
+
+
+
+
+    <!--    GUIDELINES     -->
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/filaSuperior"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.1" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/marginStart"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.05" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/marginEnd"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.95" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/verticalMiddle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.5" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/filaFormulario"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.44" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/filaAddTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.51" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/filaInferior"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.91" />
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

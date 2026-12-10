@@ -4,6 +4,8 @@
 <properties>
     <entry key="urlDB">jdbc:mysql://dam2.mysql.iesquevedo.es:3335/alejandroherrero_hospital</entry>
     <entry key="docker_urlDB">jdbc:mysql://localhost:3306/Hospital</entry>
+    <entry key="user_name">root</entry>
+    <entry key="password">quevedo2dam</entry>
     <entry key="xmlPatientsPath">data/deletedPatients.xml</entry>
 
 </properties>
