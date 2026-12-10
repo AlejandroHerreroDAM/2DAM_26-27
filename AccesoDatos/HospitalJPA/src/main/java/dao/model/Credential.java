@@ -20,10 +20,10 @@ public class Credential {
     private String password;
 
     @Column(name = "patient_id", insertable = false, updatable = false)
-    private int patientId;
+    private Integer patientId;
 
     @Column(name = "doctor_id")
-    private int doctorId;
+    private Integer doctorId;
 
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "patient_id", unique = true)

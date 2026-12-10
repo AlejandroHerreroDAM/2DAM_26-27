@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-public class JDBCMedRecordRepository implements MedRecordRepository {
+public class JDBCMedRecordRepository {
 
     private final DBConnectionPool db;
     private final MedRecordRowMapper medRecordRowMapper;

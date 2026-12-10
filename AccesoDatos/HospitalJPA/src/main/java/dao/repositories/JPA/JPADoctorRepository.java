@@ -18,7 +18,7 @@ public class JPADoctorRepository implements DoctorRepository {
         this.jpaUtil = jpaUtil;
     }
 
-
+    @Override
     public List<Doctor> getAll() {
         EntityManager em = jpaUtil.getEntityManager();
         try {
