@@ -199,7 +199,7 @@ public class JDBCPatientRepository  {
             while (rs.next()) {
                 payments.add(new PatientPayment(
                         rs.getInt("payment_id"),
-                        rs.getObject("patient_id", Patient.class),
+                        rs.getInt("patient_id"),
                         rs.getBigDecimal("amount"),
                         rs.getDate("payment_date").toLocalDate()));
             }
