@@ -1,6 +1,7 @@
 package domain.mappers;
 
 import dao.model.MedicalRecord;
+import dao.model.Patient;
 import dao.model.PrescribedMedications;
 import domain.model.MedRecordDTO;
 
@@ -19,7 +20,7 @@ public class MedRecordDTOMapper {
         }
         return new MedicalRecord(
                 dto.getId(),
-                dto.getIdPatient(),
+                new Patient(dto.getIdPatient()),
                 dto.getIdDoctor(),
                 dto.getDescription(),
                 LocalDate.parse(dto.getDate()),
@@ -37,8 +38,8 @@ public class MedRecordDTOMapper {
                 mr.getMedicalRecordId(),
                 mr.getDiagnosis(),
                 mr.getAdmission_Date().toString(),
-                mr.getPatientId()
-                , mr.getDoctorId(),
+                mr.getPatient().getId(),
+                mr.getDoctorId(),
                 medications);
     }
 }

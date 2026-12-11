@@ -2,7 +2,6 @@ package domain.service;
 
 import dao.interfaces.DoctorRepository;
 import dao.model.Doctor;
-import dao.repositories.JDBC.JDBCDoctorRepository;
 import domain.mappers.DoctorDTOMapper;
 import domain.model.DoctorDTO;
 import jakarta.inject.Inject;

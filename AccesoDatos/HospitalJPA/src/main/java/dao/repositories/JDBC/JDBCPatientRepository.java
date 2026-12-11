@@ -20,7 +20,7 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-public class JDBCPatientRepository implements PatientRepository {
+public class JDBCPatientRepository  {
 
     private final DBConnectionPool db;
     private final PatientRowMapper patientRowMapper;
@@ -181,7 +181,7 @@ public class JDBCPatientRepository implements PatientRepository {
                         rs.getInt("appointment_id"),
                         rs.getInt("patient_id"),
                         rs.getInt("doctor_id"),
-                        rs.getDate("appointment_date").toLocalDate()));
+                        rs.getTimestamp("appointment_date").toLocalDateTime()));
             }
         } catch (SQLException ex) {
             Logger.getLogger(JDBCPatientRepository.class.getName()).log(Level.SEVERE, null, ex);
@@ -199,8 +199,8 @@ public class JDBCPatientRepository implements PatientRepository {
             while (rs.next()) {
                 payments.add(new PatientPayment(
                         rs.getInt("payment_id"),
-                        rs.getInt("patient_id"),
-                        rs.getDouble("amount"),
+                        rs.getObject("patient_id", Patient.class),
+                        rs.getBigDecimal("amount"),
                         rs.getDate("payment_date").toLocalDate()));
             }
         } catch (SQLException ex) {
@@ -249,14 +249,14 @@ public class JDBCPatientRepository implements PatientRepository {
                 for (Appointment appointment : appointments) {
                     psApp.setInt(1, patient.getId());
                     psApp.setInt(2, appointment.getDoctorId());
-                    psApp.setDate(3, Date.valueOf(appointment.getAppointmentDate()));
+                    psApp.setTimestamp(3, Timestamp.valueOf(appointment.getAppointmentDate()));
                     psApp.addBatch();
                 }
                 psApp.executeBatch();
 
                 for (PatientPayment payment : payments) {
                     psPay.setInt(1, patient.getId());
-                    psPay.setDouble(2, payment.getAmount());
+                    psPay.setBigDecimal(2, payment.getAmount());
                     psPay.setDate(3, Date.valueOf(payment.getPaymentDate()));
                     psPay.addBatch();
                 }

@@ -13,7 +13,7 @@
       </jdbc-additional-properties>
       <working-dir>$ProjectFileDir$</working-dir>
     </data-source>
-    <data-source source="LOCAL" name="@dam2.mysql.iesquevedo.es" uuid="bd58bcef-3022-4b71-b0d9-1ff79f6d546d">
+    <data-source source="LOCAL" name="@dam2.mysql.iesquevedo.es [2]" uuid="34519b83-1d6f-40b3-aa98-072ae40bd3bf">
       <driver-ref>mysql.8</driver-ref>
       <synchronize>true</synchronize>
       <jdbc-driver>com.mysql.cj.jdbc.Driver</jdbc-driver>

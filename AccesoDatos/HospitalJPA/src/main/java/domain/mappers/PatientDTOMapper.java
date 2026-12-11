@@ -16,7 +16,8 @@ public class PatientDTOMapper {
                 patientDTO.getName(),
                 patientDTO.getBirthDate(),
                 patientDTO.getPhone(),
-                credential);
+                credential = new Credential(0, patientDTO.getUserName(), patientDTO.getPassword(), patientDTO.getId(), null)
+                );
     }
 
     public PatientDTO entityToDto(Patient patient) {

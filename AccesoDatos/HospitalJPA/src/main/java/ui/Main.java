@@ -1,6 +1,7 @@
 package ui;
 
 import common.Constants;
+import dao.model.Patient;
 import domain.exceptions.AppError;
 import domain.model.CredentialDTO;
 import domain.model.MedRecordDTO;
@@ -161,13 +162,9 @@ public class Main {
                         String umDiag = sc.nextLine();
                         System.out.print("New Date (YYYY-MM-DD): ");
                         String umDate = sc.nextLine();
-                        System.out.print("New Patient ID: ");
-                        int umPat = sc.nextInt();
-                        System.out.print("New Doctor ID: ");
-                        int umDoc = sc.nextInt();
                         sc.nextLine();
                         
-                        MedRecordDTO medRecordDTO2 = new MedRecordDTO(umId, umDiag, umDate, umPat, umDoc, null);
+                        MedRecordDTO medRecordDTO2 = new MedRecordDTO(umId, umDiag, umDate, null);
                         medlRecordUI.updateMedicalRecord(medRecordDTO2);
                         System.out.println("Medical Record updated successfully.");
                         break;

@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-public class JDBCMedRecordRepository implements MedRecordRepository {
+public class JDBCMedRecordRepository {
 
     private final DBConnectionPool db;
     private final MedRecordRowMapper medRecordRowMapper;
@@ -65,7 +65,7 @@ public class JDBCMedRecordRepository implements MedRecordRepository {
                  PreparedStatement ps2 = con.prepareStatement(SQLQueries.INSERT_PRESCRIBED_MEDICATION)) {
                 con.setAutoCommit(false);
 
-                ps.setInt(1, medicalRecord.getPatientId());
+                ps.setInt(1, medicalRecord.getPatient().getId());
                 ps.setInt(2, medicalRecord.getDoctorId());
                 ps.setString(3, medicalRecord.getDiagnosis());
                 ps.setDate(4, Date.valueOf(medicalRecord.getAdmission_Date()));
@@ -105,7 +105,7 @@ public class JDBCMedRecordRepository implements MedRecordRepository {
     public void update(MedicalRecord medicalRecord) {
         try (Connection con = db.getConnection();
              PreparedStatement ps = con.prepareStatement(SQLQueries.UPDATE_MEDICAL_RECORD)) {
-            ps.setInt(1, medicalRecord.getPatientId());
+            ps.setInt(1, medicalRecord.getPatient().getId());
             ps.setInt(2, medicalRecord.getDoctorId());
             ps.setString(3, medicalRecord.getDiagnosis());
             ps.setDate(4, Date.valueOf(medicalRecord.getAdmission_Date()));

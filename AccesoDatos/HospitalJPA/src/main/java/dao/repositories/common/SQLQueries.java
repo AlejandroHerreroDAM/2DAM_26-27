@@ -4,7 +4,7 @@ public class SQLQueries {
 
 
     //patient queries
-    public static final String GET_ALL_PATIENTS = "SELECT p.*, c.user_id, c.username, c.password FROM patients p LEFT JOIN credentials c ON p.patient_id = c.patient_id";
+    public static final String GET_ALL_PATIENTS = "SELECT p.*, c.user_id, c.username, c.password FROM patients p LEFT JOIN user_login c ON p.patient_id = c.patient_id";
     public static final String INSERT_PATIENT_WITH_AUTO_ID = "INSERT INTO patients (name, date_of_birth, phone) VALUES (?, ?, ?)";
     public static final String UPDATE_PATIENT = "UPDATE patients SET name = ?, date_of_birth = ?, phone = ? WHERE patient_id = ?";
     public static final String DELETE_PATIENT = "DELETE FROM patients WHERE patient_id = ?";
@@ -14,9 +14,9 @@ public class SQLQueries {
     public static final String GET_ALL_DOCTORS = "SELECT * FROM doctors";
 
     //credential queries
-    public static final String GET_CREDENTIAL_BY_USERNAME = "SELECT * FROM credentials WHERE username = ?";
-    public static final String INSERT_CREDENTIAL = "INSERT INTO credentials (username, password, patient_id) VALUES (?, ?,?)";
-    public static final String DELETE_CREDENTIALS_BY_PATIENT = "DELETE FROM credentials WHERE patient_id = ?";
+    public static final String GET_CREDENTIAL_BY_USERNAME = "SELECT * FROM user_login WHERE username = ?";
+    public static final String INSERT_CREDENTIAL = "INSERT INTO user_login (username, password, patient_id) VALUES (?, ?,?)";
+    public static final String DELETE_CREDENTIALS_BY_PATIENT = "DELETE FROM user_login WHERE patient_id = ?";
 
     //medical record queries
     public static final String GET_MEDICAL_RECORDS_BY_PATIENT = "SELECT mr.*, pm.medication_name, pm.dosage FROM medical_records mr LEFT JOIN prescribed_medications pm ON mr.record_id = pm.record_id WHERE mr.patient_id = ?";
