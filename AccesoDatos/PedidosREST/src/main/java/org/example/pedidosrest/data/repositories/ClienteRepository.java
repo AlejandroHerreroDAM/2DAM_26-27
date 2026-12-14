@@ -36,9 +36,15 @@ public class ClienteRepository {
     }
 
     public Optional<Cliente> updateCliente(int id, Cliente cliente){
+        Cliente clienteActualizado = cliente;
 
-        clientes.stream().filter(cliente -> cliente.id()==id).findFirst()
+        clientes.stream().filter(c -> c.id()==id).findFirst().ifPresent(clienteSel -> clienteSel = clienteActualizado);
 
-        return Optional.of()
+        return Optional.ofNullable(clienteActualizado);
+    }
+
+    public boolean delete(int id) {
+
+        return clientes.removeIf(cliente -> cliente.id() == id);
     }
 }
