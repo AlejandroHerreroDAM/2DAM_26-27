@@ -1,21 +1,24 @@
-package org.hospitalspringclient.dao.repositories;
+package dao.repositories.JDBC;
 
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
+import common.Configuration;
 import jakarta.annotation.PreDestroy;
-import org.hospitalspringclient.common.Configuration;
-import org.springframework.stereotype.Component;
+import jakarta.inject.Inject;
+import jakarta.inject.Singleton;
 
 import javax.sql.DataSource;
 import java.sql.Connection;
 import java.sql.SQLException;
 
-@Component
-class DBConnection {
+@Singleton
+public class DBConnectionPool {
+
     private final Configuration config;
     private final DataSource hikariDataSource;
 
-    public DBConnection(Configuration config) {
+    @Inject
+    public DBConnectionPool(Configuration config) {
         this.config = config;
         hikariDataSource = getHikariPool();
     }
@@ -25,6 +28,7 @@ class DBConnection {
         hikariConfig.setJdbcUrl(config.getProperty("urlDB"));
         hikariConfig.setUsername(config.getProperty("user_name"));
         hikariConfig.setPassword(config.getProperty("password"));
+        //hikariConfig.setDriverClassName(config.getProperty("driver"));
         hikariConfig.setMaximumPoolSize(4);
 
         hikariConfig.addDataSourceProperty("cachePrepStmts", true);
@@ -35,12 +39,13 @@ class DBConnection {
     }
 
     public Connection getConnection() {
-        Connection con = null;
+        Connection con=null;
         try {
             con = hikariDataSource.getConnection();
         } catch (SQLException e) {
             e.printStackTrace();
         }
+
         return con;
     }
 
@@ -51,8 +56,9 @@ class DBConnection {
             e.printStackTrace();
         }
     }
-
     @PreDestroy
-    public void closePool() { ((HikariDataSource) hikariDataSource).close(); }
+    public void closePool() {
+        ((HikariDataSource) hikariDataSource).close();
+    }
 
 }

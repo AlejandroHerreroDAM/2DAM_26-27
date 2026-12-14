@@ -19,7 +19,7 @@ public class PatientService {
     private final PatientDTOMapper patientMapper;
 
 
-    public PatientService(SpringPatientRepository patientRepository, PatientDTOMapper patientMapper) {
+    public PatientService(PatientRepository patientRepository, PatientDTOMapper patientMapper) {
         this.patientRepository = patientRepository;
         this.patientMapper = patientMapper;
     }

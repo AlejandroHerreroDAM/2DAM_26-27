@@ -1,143 +1,96 @@
 package org.hospitalspringclient.dao.repositories;
 
 
-import org.hospitalspringclient.common.Constants;
 import org.hospitalspringclient.dao.interfaces.PatientRepository;
 import org.hospitalspringclient.dao.mapper.patientQueryMapper;
 import org.hospitalspringclient.dao.model.Patient;
 import org.hospitalspringclient.dao.model.UserLogin;
 import org.hospitalspringclient.dao.repositories.common.SQLQueries;
-import org.hospitalspringclient.domain.exceptions.DatabaseError;
-import org.hospitalspringclient.domain.exceptions.DuplicatedUsernameException;
-import org.hospitalspringclient.domain.exceptions.ForeignKeyException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.support.GeneratedKeyHolder;
+import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.sql.*;
-import java.util.ArrayList;
+import java.sql.Statement;
 import java.util.List;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
 @Repository
 public class SpringPatientRepository implements PatientRepository {
 
     private final patientQueryMapper patientMapper;
     private final JdbcClient jdbcClient;
+    private final JdbcTemplate jdbcTemplate;
 
-    public SpringPatientRepository(patientQueryMapper mapPatient, JdbcClient jdbcClient) {
+    public SpringPatientRepository(patientQueryMapper mapPatient, JdbcClient jdbcClient, JdbcTemplate jdbcTemplate) {
         this.patientMapper = mapPatient;
         this.jdbcClient = jdbcClient;
+        this.jdbcTemplate = jdbcTemplate;
     }
 
     public List<Patient> getAll() {
-//        List<Patient> patients = new ArrayList<>();
-//        try (Connection con = db.getConnection();
-//             Statement statement = con.createStatement()) {
-//
-//            ResultSet rs = statement.executeQuery(SQLQueries.GET_ALL_PATIENTS);
-//            patients = patientMapper.mapPatient(rs);
-//        } catch (SQLException ex) {
-//            Logger.getLogger(SpringPatientRepository.class.getName()).log(Level.SEVERE, null, ex);
-//
-//        }
         return jdbcClient.sql(SQLQueries.GET_ALL_PATIENTS).query(patientMapper).list();
     }
 
 
     @Override
+    @Transactional
     public int add(Patient patient, UserLogin userLogin) {
-        try (Connection connection = db.getConnection()) {
-            try {
-                connection.setAutoCommit(false);
+        KeyHolder keyHolder = new GeneratedKeyHolder();
+        jdbcTemplate.update(connection -> {
+            var statement = connection.prepareStatement(SQLQueries.ADD_PATIENT, Statement.RETURN_GENERATED_KEYS);
+            statement.setString(1, patient.getName());
+            statement.setDate(2, java.sql.Date.valueOf(patient.getBirthDate()));
+            statement.setString(3, patient.getPhone());
+            return statement;
+        }, keyHolder);
+        Number generatedId = keyHolder.getKey();
+        if (generatedId == null) {
+            throw new IllegalStateException("La base de datos no devolvió el identificador del paciente");
+        }
 
-                int patientId;
-                try (PreparedStatement patientStatement = connection.prepareStatement(
-                        SQLQueries.ADD_PATIENT, Statement.RETURN_GENERATED_KEYS)) {
-                    patientStatement.setString(1, patient.getName());
-                    setDate(patientStatement, 2, patient.getBirthDate());
-                    patientStatement.setString(3, patient.getPhone());
-                    patientStatement.executeUpdate();
-
-                    try (ResultSet generatedKeys = patientStatement.getGeneratedKeys()) {
-                        if (!generatedKeys.next()) {
-                            throw new DatabaseError(Constants.DATABASE_ERROR);
-                        }
-                        patientId = generatedKeys.getInt(1);
-                    }
-                }
-
-                try (PreparedStatement credentialStatement = connection.prepareStatement(
-                        SQLQueries.INSERT_CREDENTIAL)) {
-                    credentialStatement.setString(1, userLogin.getUsername());
-                    credentialStatement.setString(2, userLogin.getPassword());
-                    credentialStatement.setInt(3, patientId);
-                    credentialStatement.executeUpdate();
-                }
-
-                connection.commit();
-                return patientId;
-            } catch (SQLIntegrityConstraintViolationException ex) {
-                connection.rollback();
-                throw new DuplicatedUsernameException(Constants.DUPLICATED_USERNAME);
-            } catch (SQLException ex) {
-                connection.rollback();
-                throw new DatabaseError(Constants.DATABASE_ERROR);
-            } catch (RuntimeException ex) {
-                connection.rollback();
-                throw ex;
-            }
-        } catch (SQLException ex) {
-            throw new DatabaseError(Constants.DATABASE_ERROR);
+        try {
+            jdbcClient.sql(SQLQueries.INSERT_CREDENTIAL)
+                    .param(userLogin.getUsername())
+                    .param(userLogin.getPassword())
+                    .param(generatedId.intValue())
+                    .update();
+            return generatedId.intValue();
+        } catch (DataIntegrityViolationException ex) {
+            throw new org.hospitalspringclient.domain.exceptions.DuplicatedUsernameException(
+                    org.hospitalspringclient.common.Constants.DUPLICATED_USERNAME);
         }
     }
 
     @Override
     public void update(Patient patient) {
-        jdbcClient.sql(SQLQueries.UPDATE_PATIENT).param("name", patient.getName()).param("date_of_birth", patient.getBirthDate()).param("phone", patient.getPhone()).param("patient_id", patient.getId()).update();
-
-
-//        try (Connection con = db.getConnection();
-//             PreparedStatement statement = con.prepareStatement(SQLQueries.UPDATE_PATIENT)) {
-//            statement.setString(1, patient.getName());
-//            setDate(statement, 2, patient.getBirthDate());
-//            statement.setString(3, patient.getPhone());
-//            statement.setInt(4, patient.getId());
-//            statement.executeUpdate();
-//        } catch (SQLException ex) {
-//            Logger.getLogger(SpringPatientRepository.class.getName()).log(Level.SEVERE, null, ex);
-//        }
+        jdbcClient.sql(SQLQueries.UPDATE_PATIENT)
+                .param(patient.getName())
+                .param(java.sql.Date.valueOf(patient.getBirthDate()))
+                .param(patient.getPhone())
+                .param(patient.getId())
+                .update();
     }
 
     @Override
     @Transactional
     public void delete(int idDelete, boolean confirm) {
-
         if (confirm) {
-            medRecordRepository.deleteByPatient(idDelete);
+            jdbcClient.sql(SQLQueries.DELETE_MEDRECORDS_PATIENT).param(idDelete).update();
+            jdbcClient.sql(SQLQueries.DELETE_APPOINTMENTS_PATIENT).param(idDelete).update();
+            jdbcClient.sql(SQLQueries.DELETE_PAYMENTS_PATIENT).param(idDelete).update();
         }
-
-        paymentsRepository.deleteByPatient(idDelete);
-        appointmentRepository.deleteByPatient(idDelete);
-        credentialRepository.deleteByPatient(idDelete);
+        jdbcClient.sql(SQLQueries.DELETE_CREDENTIALS_PATIENT).param(idDelete).update();
         try {
-            jdbcClient.sql(SQLQueries.DELETE_PATIENT).param("id", idDelete).update();
-        } catch (DataIntegrityViolationException e) {
-            Logger.getLogger((SpringPatientRepository.class.getName()).log(Level.SEVERE, null, e);
-            throw new ForeignKeyException();
-        }
-    }
-
-    private void setDate(PreparedStatement statement, int index, java.time.LocalDate date) {
-            throws SQLException {
-            if (date == null) {
-                throw new IllegalArgumentException(Constants.REQUIRED_BIRTH_DATE);
+            int deleted = jdbcClient.sql(SQLQueries.DELETE_PATIENT).param(idDelete).update();
+            if (deleted == 0) {
+                throw new IllegalArgumentException("No existe el paciente con id " + idDelete);
             }
-            statement.setDate(index, Date.valueOf(date));
+        } catch (DataIntegrityViolationException ex) {
+            throw new org.hospitalspringclient.domain.exceptions.ForeignKeyException();
         }
-
     }
-}
 
+}

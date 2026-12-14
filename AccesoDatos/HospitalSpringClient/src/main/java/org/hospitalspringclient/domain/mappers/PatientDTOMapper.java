@@ -3,7 +3,9 @@ package org.hospitalspringclient.domain.mappers;
 
 import org.hospitalspringclient.dao.model.Patient;
 import org.hospitalspringclient.domain.model.PatientDTO;
+import org.springframework.stereotype.Component;
 
+@Component
 public class PatientDTOMapper {
     public Patient dtoToEntity(PatientDTO patientDTO) {
         return new Patient(

@@ -6,20 +6,16 @@ import org.hospitalspringclient.dao.mapper.credentialQueryMapper;
 import org.hospitalspringclient.dao.model.UserLogin;
 import org.hospitalspringclient.dao.repositories.common.SQLQueries;
 import org.hospitalspringclient.domain.exceptions.DatabaseError;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-
 @Repository
-public class JDBCCredentialRepository implements CredentialRepository {
-    private final DBConnection db;
+public class SpringCredentialRepository implements CredentialRepository {
+    private final JdbcTemplate jdbcTemplate;
     private final credentialQueryMapper credentialMapper;
 
-        public JDBCCredentialRepository(DBConnection db, credentialQueryMapper credentialMapper) {
-        this.db = db;
+        public SpringCredentialRepository(JdbcTemplate jdbcTemplate, credentialQueryMapper credentialMapper) {
+        this.jdbcTemplate = jdbcTemplate;
         this.credentialMapper = credentialMapper;
     }
 
@@ -29,13 +25,16 @@ public class JDBCCredentialRepository implements CredentialRepository {
             return null;
         }
 
-        try (Connection con = db.getConnection();
-             PreparedStatement statement = con.prepareStatement(SQLQueries.GET_USER_BY_USERNAME)) {
-            statement.setString(1, username);
-            try (ResultSet rs = statement.executeQuery()) {
-                return credentialMapper.mapCredential(rs);
-            }
-        } catch (SQLException ex) {
+        try {
+            return jdbcTemplate.query(
+                    connection -> {
+                        var statement = connection.prepareStatement(SQLQueries.GET_USER_BY_USERNAME);
+                        statement.setString(1, username);
+                        return statement;
+                    },
+                    credentialMapper::mapCredential
+            );
+        } catch (Exception ex) {
             throw new DatabaseError(Constants.DATABASE_ERROR);
         }
     }

@@ -1,9 +1,8 @@
 package org.hospitalspringclient.domain.service;
 
 import org.hospitalspringclient.dao.model.MedicalRecords;
-import org.hospitalspringclient.dao.repositories.JDBCMedicalRecordsRepository;
+import org.hospitalspringclient.dao.interfaces.MedicalRecordRepository;
 import org.hospitalspringclient.domain.mappers.MedicalRecordDTOMapper;
-import org.hospitalspringclient.domain.mappers.PatientDTOMapper;
 import org.hospitalspringclient.domain.model.MedicalRecordDTO;
 import org.springframework.stereotype.Service;
 
@@ -13,10 +12,10 @@ import java.util.List;
 @Service
 public class MedicalRecordsService {
 
-    private final JDBCMedicalRecordsRepository medicalRecordsRepository;
+    private final MedicalRecordRepository medicalRecordsRepository;
     private final MedicalRecordDTOMapper medicalRecordDTOMapper;
 
-    public MedicalRecordsService(JDBCMedicalRecordsRepository medicalRecordsRepository, MedicalRecordDTOMapper medicalRecordDTOMapper, JDBCMedicalRecordsRepository medicalRecordsRepository1, PatientDTOMapper patientDTOMapper) {
+    public MedicalRecordsService(MedicalRecordRepository medicalRecordsRepository, MedicalRecordDTOMapper medicalRecordDTOMapper) {
         this.medicalRecordsRepository = medicalRecordsRepository;
         this.medicalRecordDTOMapper = medicalRecordDTOMapper;
     }

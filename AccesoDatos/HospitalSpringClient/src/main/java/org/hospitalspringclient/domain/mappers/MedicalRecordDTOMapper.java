@@ -3,9 +3,11 @@ package org.hospitalspringclient.domain.mappers;
 
 import org.hospitalspringclient.dao.model.MedicalRecords;
 import org.hospitalspringclient.domain.model.MedicalRecordDTO;
+import org.springframework.stereotype.Component;
 
 import java.time.LocalDate;
 
+@Component
 public class MedicalRecordDTOMapper {
 
     public MedicalRecords dtoToEntity(MedicalRecordDTO medicalRecordDTO) {
