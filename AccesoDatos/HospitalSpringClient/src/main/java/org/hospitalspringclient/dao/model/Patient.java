@@ -1,63 +1,47 @@
 package org.hospitalspringclient.dao.model;
 
-import jakarta.security.enterprise.credential.Credential;
+import jakarta.persistence.*;
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.math.BigDecimal;
 import java.time.LocalDate;
 
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+@XmlAccessorType(XmlAccessType.FIELD)
+@Entity
+@Table(name = "patients", schema = "alejandroherrero_hospital", uniqueConstraints = {@UniqueConstraint(name = "unique_name_dob",
+        columnNames = {"name", "date_of_birth"})})
 public class Patient {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "patient_id", nullable = false)
     private int id;
+
+    @Column(name="name", nullable = false, length = 50)
     private String name;
+
+    @Column(name = "date_of_birth")
     private LocalDate birthDate;
+
+    @Column(name = "phone", length = 20)
     private String phone;
+
+
+    @OneToOne(mappedBy = "patient", cascade = {CascadeType.PERSIST, CascadeType.REMOVE})
     private Credential credential;
 
-    public Patient() {
-    }
+    @Transient
+    private BigDecimal totalPayments;
 
-    public Patient(int id, String name, LocalDate birthDate, String phone, Credential credential) {
-        this.id = id;
-        this.name = name;
-        this.birthDate = birthDate;
-        this.phone = phone;
-        this.credential = credential;
-    }
-
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
+    public Patient(int id) {
         this.id = id;
     }
 
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public LocalDate getBirthDate() {
-        return birthDate;
-    }
-
-    public void setBirthDate(LocalDate birthDate) {
-        this.birthDate = birthDate;
-    }
-
-    public String getPhone() {
-        return phone;
-    }
-
-    public void setPhone(String phone) {
-        this.phone = phone;
-    }
-
-    public Credential getCredential() {
-        return credential;
-    }
-
-    public void setCredential(Credential credential) {
-        this.credential = credential;
-    }
 }

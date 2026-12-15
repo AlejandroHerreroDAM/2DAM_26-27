@@ -1,6 +1,6 @@
 package org.hospitalspringclient.domain.service;
 
-import org.hospitalspringclient.dao.model.MedicalRecords;
+import org.hospitalspringclient.dao.model.MedicalRecord;
 import org.hospitalspringclient.dao.interfaces.MedicalRecordRepository;
 import org.hospitalspringclient.domain.mappers.MedicalRecordDTOMapper;
 import org.hospitalspringclient.domain.model.MedicalRecordDTO;
@@ -10,20 +10,20 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Service
-public class MedicalRecordsService {
+public class MedicalRecordService {
 
     private final MedicalRecordRepository medicalRecordsRepository;
     private final MedicalRecordDTOMapper medicalRecordDTOMapper;
 
-    public MedicalRecordsService(MedicalRecordRepository medicalRecordsRepository, MedicalRecordDTOMapper medicalRecordDTOMapper) {
+    public MedicalRecordService(MedicalRecordRepository medicalRecordsRepository, MedicalRecordDTOMapper medicalRecordDTOMapper) {
         this.medicalRecordsRepository = medicalRecordsRepository;
         this.medicalRecordDTOMapper = medicalRecordDTOMapper;
     }
 
     public List<MedicalRecordDTO> getAllByIdMedicalRecords(int patientId){
-        List<MedicalRecords> medicalRecords = medicalRecordsRepository.getAllById(patientId);
+        List<MedicalRecord> medicalRecords = medicalRecordsRepository.getAllById(patientId);
         List<MedicalRecordDTO> medicalRecordDTO = new ArrayList<>();
-        for (MedicalRecords medicalRecord : medicalRecords) {
+        for (MedicalRecord medicalRecord : medicalRecords) {
             medicalRecordDTO.add(medicalRecordDTOMapper.entityToDto(medicalRecord));
         }
         return medicalRecordDTO;

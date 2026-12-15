@@ -1,7 +1,7 @@
 package org.hospitalspringclient.ui;
 
 import org.hospitalspringclient.domain.model.MedicalRecordDTO;
-import org.hospitalspringclient.domain.service.MedicalRecordsService;
+import org.hospitalspringclient.domain.service.MedicalRecordService;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -10,9 +10,9 @@ import java.util.List;
 @RestController
 @CrossOrigin(origins = "http://127.0.0.1:5500")
 public class RestMedicalRecord {
-    private final MedicalRecordsService medicalRecordService;
+    private final MedicalRecordService medicalRecordService;
 
-    public RestMedicalRecord(MedicalRecordsService medicalRecordService) {
+    public RestMedicalRecord(MedicalRecordService medicalRecordService) {
         this.medicalRecordService = medicalRecordService;
     }
 
