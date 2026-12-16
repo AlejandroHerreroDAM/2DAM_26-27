@@ -7,17 +7,24 @@ import domain.model.PatientDTO;
 public class PatientDTOMapper {
 
     public Patient dtoToEntity(PatientDTO patientDTO) {
-        Credential credential = null;
-        if (patientDTO.getUserName() != null || patientDTO.getPassword() != null) {
-            credential = new Credential(0, patientDTO.getUserName(), patientDTO.getPassword(), patientDTO.getId(), 0);
+        Patient patient = new Patient(patientDTO.getId());
+        patient.setName(patientDTO.getName());
+        patient.setBirthDate(patientDTO.getBirthDate());
+        patient.setPhone(patientDTO.getPhone());
+
+        if (patientDTO.getUserName() != null && !patientDTO.getUserName().isBlank()
+                && patientDTO.getPassword() != null && !patientDTO.getPassword().isBlank()) {
+            Credential credential = new Credential(
+                    0,
+                    patientDTO.getUserName(),
+                    patientDTO.getPassword(),
+                    null,
+                    null
+            );
+            credential.setPatient(patient);
+            patient.setCredential(credential);
         }
-        return new Patient(
-                patientDTO.getId(),
-                patientDTO.getName(),
-                patientDTO.getBirthDate(),
-                patientDTO.getPhone(),
-                credential = new Credential(0, patientDTO.getUserName(), patientDTO.getPassword(), patientDTO.getId(), null)
-                );
+        return patient;
     }
 
     public PatientDTO entityToDto(Patient patient) {

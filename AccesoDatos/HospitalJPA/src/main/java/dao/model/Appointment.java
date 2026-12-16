@@ -1,16 +1,12 @@
 package dao.model;
 
-import dao.model.XML.LocalDateAdapter;
 import jakarta.persistence.*;
 import jakarta.xml.bind.annotation.XmlAccessType;
 import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlTransient;
 import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Data
@@ -24,17 +20,27 @@ public class Appointment {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "appointment_id")
-    @XmlTransient
     private int appointment_id;
 
     @Column(name = "patient_id", nullable = false)
-    @XmlTransient
     private int patientId;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "patient_id", insertable = false, updatable = false)
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
+    private Patient patient;
 
     @Column(name = "doctor_id", nullable = false)
     private int doctorId;
 
-    @XmlJavaTypeAdapter(value = LocalDateAdapter.class)
     @Column(name = "appointment_date")
     private LocalDateTime appointmentDate;
+
+    public Appointment(int appointment_id, int patientId, int doctorId, LocalDateTime appointmentDate) {
+        this.appointment_id = appointment_id;
+        this.patientId = patientId;
+        this.doctorId = doctorId;
+        this.appointmentDate = appointmentDate;
+    }
 }

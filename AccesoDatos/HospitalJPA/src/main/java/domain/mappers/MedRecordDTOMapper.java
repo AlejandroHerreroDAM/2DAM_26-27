@@ -12,10 +12,14 @@ import java.util.List;
 public class MedRecordDTOMapper {
 
     public MedicalRecord dtoToEntity(MedRecordDTO dto) {
-        List<PrescribedMedications> meds = new ArrayList<>();
+        List<PrescribedMedications> meds = null;
         if (dto.getMedications() != null) {
+            meds = new ArrayList<>();
             for (String name : dto.getMedications()) {
-                meds.add(new PrescribedMedications(0, 0, name.trim(), ""));
+                String medicationName = name.trim();
+                if (!medicationName.isEmpty()) {
+                    meds.add(new PrescribedMedications(0, 0, medicationName, ""));
+                }
             }
         }
         return new MedicalRecord(
