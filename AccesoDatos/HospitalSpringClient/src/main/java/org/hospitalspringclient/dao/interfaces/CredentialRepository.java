@@ -1,10 +1,10 @@
 package org.hospitalspringclient.dao.interfaces;
 
 
-import org.hospitalspringclient.dao.model.UserLogin;
+import org.hospitalspringclient.dao.model.Credential;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface CredentialRepository extends JpaRepository<UserLogin, Integer> {
+public interface CredentialRepository extends JpaRepository<Credential, Integer> {
 
-    UserLogin get(String username);
+    Credential get(String username);
 }

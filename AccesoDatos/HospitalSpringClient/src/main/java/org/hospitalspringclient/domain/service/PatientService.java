@@ -3,8 +3,7 @@ package org.hospitalspringclient.domain.service;
 import org.hospitalspringclient.common.Constants;
 import org.hospitalspringclient.dao.interfaces.PatientRepository;
 import org.hospitalspringclient.dao.model.Patient;
-import org.hospitalspringclient.dao.model.UserLogin;
-import org.hospitalspringclient.dao.repositories.SpringPatientRepository;
+import org.hospitalspringclient.dao.model.Credential;
 import org.hospitalspringclient.domain.mappers.PatientDTOMapper;
 import org.hospitalspringclient.domain.model.CredentialDTO;
 import org.hospitalspringclient.domain.model.PatientDTO;
@@ -37,10 +36,10 @@ public class PatientService {
         validatePatient(patient);
         validateCredential(credential);
 
-        UserLogin userLogin = new UserLogin();
-        userLogin.setUsername(credential.getUsername().trim());
-        userLogin.setPassword(credential.getPassword());
-        return patientRepository.add(patientMapper.dtoToEntity(patient), userLogin);
+        Credential credentialEntity = new Credential();
+        credentialEntity.setUsername(credential.getUsername().trim());
+        credentialEntity.setPassword(credential.getPassword());
+        return patientRepository.add(patientMapper.dtoToEntity(patient), credentialEntity);
     }
 
     public void updatePatient(PatientDTO patient){

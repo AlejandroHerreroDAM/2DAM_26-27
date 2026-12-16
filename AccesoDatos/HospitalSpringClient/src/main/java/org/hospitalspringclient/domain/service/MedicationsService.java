@@ -1,6 +1,6 @@
 package org.hospitalspringclient.domain.service;
 
-import org.hospitalspringclient.dao.repositories.SpringMedicationsRepository;
+import org.hospitalspringclient.dao.interfaces.MedicationsRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -8,9 +8,9 @@ import java.util.List;
 @Service
 public class MedicationsService {
 
-    private final SpringMedicationsRepository medicationsRepository;
+    private final MedicationsRepository medicationsRepository;
 
-    public MedicationsService(SpringMedicationsRepository medicationsRepository) {
+    public MedicationsService(MedicationsRepository medicationsRepository) {
         this.medicationsRepository = medicationsRepository;
     }
 

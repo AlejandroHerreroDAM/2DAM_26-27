@@ -3,7 +3,7 @@ package org.hospitalspringclient.domain.service;
 
 
 import org.hospitalspringclient.dao.interfaces.CredentialRepository;
-import org.hospitalspringclient.dao.model.UserLogin;
+import org.hospitalspringclient.dao.model.Credential;
 import org.hospitalspringclient.domain.model.CredentialDTO;
 import org.springframework.stereotype.Service;
 
@@ -24,7 +24,7 @@ public class CredentialService {
             return false;
         }
 
-        UserLogin storedCredential = credentialRepository.get(credential.getUsername());
+        Credential storedCredential = credentialRepository.get(credential.getUsername());
         return storedCredential != null
                 && credential.getPassword().equals(storedCredential.getPassword());
     }

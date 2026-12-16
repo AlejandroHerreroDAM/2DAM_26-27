@@ -1,50 +1,27 @@
 package org.hospitalspringclient.dao.model;
 
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+@Entity
+@Table(name = "doctors", schema = "alejandroherrero_hospital")
 public class Doctor {
-    private int id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "doctor_id")
+    private int doctorId;
+
+    @Column(name = "name", nullable = false, length = 50)
     private String name;
+
+    @Column(name = "specialization", unique = true, length = 100)
     private String specialization;
+
+    @Column(name = "phone", length = 20)
     private String phone;
-
-    public Doctor() {
-    }
-
-    public Doctor(int id, String name, String specialization, String phone) {
-        this.id = id;
-        this.name = name;
-        this.specialization = specialization;
-        this.phone = phone;
-    }
-
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getSpecialization() {
-        return specialization;
-    }
-
-    public void setSpecialization(String specialization) {
-        this.specialization = specialization;
-    }
-
-    public String getPhone() {
-        return phone;
-    }
-
-    public void setPhone(String phone) {
-        this.phone = phone;
-    }
 }
