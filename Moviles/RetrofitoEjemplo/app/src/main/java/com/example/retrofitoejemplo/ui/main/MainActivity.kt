@@ -1,4 +1,4 @@
-package com.example.retrofitoejemplo
+package com.example.retrofitoejemplo.ui.main
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
