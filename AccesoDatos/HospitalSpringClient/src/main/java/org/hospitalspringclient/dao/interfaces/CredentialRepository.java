@@ -6,5 +6,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface CredentialRepository extends JpaRepository<Credential, Integer> {
 
-    Credential get(String username);
+    Credential findByUsername(String username);
 }

@@ -20,7 +20,7 @@ public class DoctorService {
     }
 
     public List<DoctorDTO> getAllDoctors() {
-        List<Doctor> doctors = doctorRepository.getAll();
+        List<Doctor> doctors = doctorRepository.findAll();
         List<DoctorDTO> doctorsDTO = new ArrayList<>();
         for (Doctor doctor : doctors) {
             doctorsDTO.add(doctorDTOMapper.entityToDto(doctor));

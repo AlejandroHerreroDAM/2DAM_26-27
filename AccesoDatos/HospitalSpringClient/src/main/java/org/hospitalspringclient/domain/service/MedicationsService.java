@@ -15,6 +15,6 @@ public class MedicationsService {
     }
 
     public List<String> getAllMedications(){
-        return medicationsRepository.getAll();
+        return medicationsRepository.findAllMedicationNames();
     }
 }

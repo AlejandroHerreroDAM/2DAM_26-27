@@ -3,7 +3,9 @@ package org.hospitalspringclient.domain.mappers;
 
 import org.hospitalspringclient.dao.model.Credential;
 import org.hospitalspringclient.domain.model.CredentialDTO;
+import org.springframework.stereotype.Component;
 
+@Component
 public class CredentialDTOMapper {
     public Credential dtoToEntity(CredentialDTO credentialDTO){
         return new Credential(

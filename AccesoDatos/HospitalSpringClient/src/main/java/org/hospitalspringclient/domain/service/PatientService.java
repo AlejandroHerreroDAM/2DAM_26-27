@@ -24,7 +24,7 @@ public class PatientService {
     }
 
     public List<PatientDTO> getAllPatients(){
-        List<Patient> patients = patientRepository.getAll();
+        List<Patient> patients = patientRepository.findAll();
         List<PatientDTO> patientsDTO = new ArrayList<>();
         for (Patient patient : patients) {
             patientsDTO.add(patientMapper.entityToDto(patient));
@@ -39,16 +39,19 @@ public class PatientService {
         Credential credentialEntity = new Credential();
         credentialEntity.setUsername(credential.getUsername().trim());
         credentialEntity.setPassword(credential.getPassword());
-        return patientRepository.add(patientMapper.dtoToEntity(patient), credentialEntity);
+        Patient patientEntity = patientMapper.dtoToEntity(patient);
+        credentialEntity.setPatient(patientEntity);
+        patientEntity.setCredential(credentialEntity);
+        return patientRepository.save(patientEntity).getId();
     }
 
     public void updatePatient(PatientDTO patient){
         validatePatient(patient);
-        patientRepository.update(patientMapper.dtoToEntity(patient));
+        patientRepository.save(patientMapper.dtoToEntity(patient));
     }
 
     public void deletePatient(int id, boolean b){
-        patientRepository.delete(id,b);
+            patientRepository.deleteById(id);
     }
 
     private void validatePatient(PatientDTO patient) {

@@ -24,7 +24,7 @@ public class CredentialService {
             return false;
         }
 
-        Credential storedCredential = credentialRepository.get(credential.getUsername());
+        Credential storedCredential = credentialRepository.findByUsername(credential.getUsername());
         return storedCredential != null
                 && credential.getPassword().equals(storedCredential.getPassword());
     }
