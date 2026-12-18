@@ -21,14 +21,17 @@ public class Main {
         CredentialUI credentialui = container.select(CredentialUI.class).get();
         MedlRecordUI medlRecordUI = container.select(MedlRecordUI.class).get();
 
+        Scanner sc = new Scanner(System.in);
+
         System.out.println("""
                             Hospital CRUD application
                             Please login to continue
                             Username: """);
+
+        String username = sc.nextLine();
+
         System.out.println("Password: ");
 
-        Scanner sc = new Scanner(System.in);
-        String username = sc.nextLine();
         String password = sc.nextLine();
 
         boolean loggedIn = false;
@@ -56,8 +59,7 @@ public class Main {
                 7. Add Medical Record
                 8. Update Medical Record
                 9. Delete Medical Record
-                10. Restore deleted patient
-                11. Exit
+                10. Exit
                 """);
 
                 System.out.print("Enter your choice: ");
@@ -105,8 +107,11 @@ public class Main {
                         String uPass = sc.nextLine();
                         
                         PatientDTO patient2 = new PatientDTO(uId, uName, LocalDate.parse(uDob), uPhone, 0, uUser, uPass);
-                        patientui.updatePatient(patient2);
-                        System.out.println("Patient updated successfully.");
+                        if (patientui.updatePatient(patient2)) {
+                            System.out.println("Patient updated successfully.");
+                        } else {
+                            System.out.println("Patient could not be updated.");
+                        }
                         break;
 
                     case 4:
@@ -114,11 +119,20 @@ public class Main {
                         System.out.print("Enter Patient ID to delete: ");
                         int delId = sc.nextInt();
                         sc.nextLine();
-                        System.out.print("Are you sure you want to delete this patient? (yes/no): ");
-                        String confirmationInput = sc.nextLine();
-                        boolean confirmation = confirmationInput.equalsIgnoreCase("yes");
-                        patientui.deletePatient(delId,confirmation);
-                        System.out.println("Patient deleted successfully.");
+                        boolean hasMedicalRecords = patientui.hasMedicalRecords(delId);
+                        boolean confirmation = true;
+                        if (hasMedicalRecords) {
+                            System.out.print("This patient has medical records. Delete the patient and all records? (yes/no): ");
+                            confirmation = sc.nextLine().equalsIgnoreCase("yes");
+                        }
+                        boolean deleted = patientui.deletePatient(delId, confirmation);
+                        if (!confirmation) {
+                            System.out.println("Patient deletion cancelled.");
+                        } else if (deleted) {
+                            System.out.println("Patient deleted successfully.");
+                        } else {
+                            System.out.println("Patient could not be deleted.");
+                        }
                         break;
 
                     case 5:
@@ -162,11 +176,17 @@ public class Main {
                         String umDiag = sc.nextLine();
                         System.out.print("New Date (YYYY-MM-DD): ");
                         String umDate = sc.nextLine();
-                        sc.nextLine();
+                        System.out.print("New Medications (comma separated): ");
+                        String umMedications = sc.nextLine();
                         
-                        MedRecordDTO medRecordDTO2 = new MedRecordDTO(umId, umDiag, umDate, null);
-                        medlRecordUI.updateMedicalRecord(medRecordDTO2);
-                        System.out.println("Medical Record updated successfully.");
+                        MedRecordDTO medRecordDTO2 = new MedRecordDTO(
+                                umId, umDiag, umDate, 0, 0, List.of(umMedications.split(","))
+                        );
+                        if (medlRecordUI.updateMedicalRecord(medRecordDTO2)) {
+                            System.out.println("Medical Record updated successfully.");
+                        } else {
+                            System.out.println("Medical Record could not be updated.");
+                        }
                         break;
 
                     case 9:
@@ -178,14 +198,6 @@ public class Main {
                         System.out.println("Medical Record deleted successfully.");
                         break;
                     case 10:
-                        System.out.println("--- Restore Deleted Patient ---");
-                        System.out.print("Enter Patient ID to restore: ");
-                        int resId = sc.nextInt();
-                        sc.nextLine();
-                        patientui.restorePatient(resId);
-                        System.out.println("Patient restored successfully.");
-                        break;
-                    case 11:
                         System.out.println("Exiting...");
                         break;
 
@@ -193,7 +205,7 @@ public class Main {
                         System.out.println("Invalid option!");
                 }
 
-            } while (option != 11);
+            } while (option != 10);
 
         } else {
             System.out.println("Login failed!");

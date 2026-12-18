@@ -1,12 +1,10 @@
 package dao.model;
 
-import dao.model.XML.LocalDateAdapter;
 import jakarta.persistence.*;
 import jakarta.xml.bind.annotation.XmlAccessType;
 import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlElement;
 import jakarta.xml.bind.annotation.XmlElementWrapper;
-import jakarta.xml.bind.annotation.XmlTransient;
 import jakarta.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
 import lombok.*;
 
@@ -19,7 +17,6 @@ import java.util.List;
 @Entity
 @Table(name = "medical_records", schema = "alejandroherrero_hospital")
 public class MedicalRecord {
-    @XmlTransient
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "record_id")
@@ -37,13 +34,10 @@ public class MedicalRecord {
     @Column(name = "diagnosis")
     private String diagnosis;
 
-    @XmlJavaTypeAdapter(value = LocalDateAdapter.class)
     @Column(name = "admission_date")
     private LocalDate admission_Date;
 
     @OneToMany(mappedBy = "record", cascade = CascadeType.ALL, orphanRemoval = true)
-    @XmlElementWrapper(name = "prescribedMedications")
-    @XmlElement(name = "medication")
     @ToString.Exclude
     @EqualsAndHashCode.Exclude
     private List<PrescribedMedications> prescribedMedications;

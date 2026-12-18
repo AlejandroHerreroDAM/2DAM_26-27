@@ -57,35 +57,39 @@ public class PatientUI {
         return id;
     }
 
-    public void updatePatient(PatientDTO patient){
-        try{patientService.updatePatient(patient);}
-        catch (DatabaseError dbe){
+    public boolean updatePatient(PatientDTO patient){
+        try {
+            patientService.updatePatient(patient);
+            return true;
+        } catch (DatabaseError dbe) {
             Logger.getLogger(PatientUI.class.getName()).log(Level.SEVERE, null, dbe);
-        }catch (Exception e){
+            return false;
+        } catch (Exception e) {
             Logger.getLogger(PatientUI.class.getName()).log(Level.SEVERE, null, e);
             throw new AppError(Constants.APP_ERROR);
         }
     }
 
-    public void deletePatient(int id, boolean confirmation){
-        try{patientService.deletePatient(id,confirmation);}
-         catch (DatabaseError dbe){
+    public boolean deletePatient(int id, boolean confirmation){
+        try {
+            patientService.deletePatient(id, confirmation);
+            return true;
+        } catch (DatabaseError dbe) {
             Logger.getLogger(PatientUI.class.getName()).log(Level.SEVERE, null, dbe);
-        }catch (Exception e){
+            return false;
+        } catch (Exception e) {
             Logger.getLogger(PatientUI.class.getName()).log(Level.SEVERE, null, e);
             throw new AppError(Constants.APP_ERROR);
         }
     }
 
-    public void restorePatient(int id){
-        try{patientService.restorePatient(id);}
-        catch (DatabaseError dbe){
-            Logger.getLogger(PatientUI.class.getName()).log(Level.SEVERE, null, dbe);
-        }catch (Exception e){
+    public boolean hasMedicalRecords(int patientId) {
+        try {
+            return patientService.hasMedicalRecords(patientId);
+        } catch (Exception e) {
             Logger.getLogger(PatientUI.class.getName()).log(Level.SEVERE, null, e);
             throw new AppError(Constants.APP_ERROR);
         }
     }
-
 
 }

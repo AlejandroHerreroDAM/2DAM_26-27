@@ -1,12 +1,13 @@
 package dao.repositories.JPA;
 
+import common.Constants;
 import dao.interfaces.PatientRepository;
 import dao.model.*;
+import domain.exceptions.DatabaseError;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;
-import jakarta.persistence.PersistenceException;
 import lombok.extern.log4j.Log4j2;
 
 import java.util.List;
@@ -35,41 +36,109 @@ public class JPAPatientRepository implements PatientRepository {
     @Override
     public int save(Patient patient) {
         EntityManager em = jpaUtil.getEntityManager();
-        EntityTransaction tx = null;
+        EntityTransaction tx = em.getTransaction();
 
         try {
-            tx = em.getTransaction();
             tx.begin();
-            em.persist(patient);
-
             if (patient.getCredential() != null) {
                 patient.getCredential().setPatient(patient);
-                em.persist(patient.getCredential());
             }
-
+            em.persist(patient);
             tx.commit();
-
-        }catch (PersistenceException pe) {
-            if (tx != null && tx.isActive()) tx.rollback();
-            System.err.println("PersistenceException: " + pe.getMessage());
-        }   catch (Exception e) {
-            if (tx != null && tx.isActive()) tx.rollback();
-            log.error("Undefined error", e);
+            return patient.getId();
+        } catch (RuntimeException e) {
+            if (tx.isActive()) {
+                tx.rollback();
+            }
+            log.error("Could not save patient", e);
+            throw new DatabaseError(Constants.DATABASE_ERROR);
         } finally {
             if (em != null) em.close();
         }
-
-        return 0;
     }
 
     @Override
     public void update(Patient patient) {
+        EntityManager em = jpaUtil.getEntityManager();
+        EntityTransaction tx = em.getTransaction();
 
+        try {
+            tx.begin();
+            Patient existingPatient = em.find(Patient.class, patient.getId());
+            if (existingPatient == null) {
+                throw new DatabaseError(Constants.NO_PATIENT_ERROR);
+            }
+
+            existingPatient.setName(patient.getName());
+            existingPatient.setBirthDate(patient.getBirthDate());
+            existingPatient.setPhone(patient.getPhone());
+
+            if (patient.getCredential() != null) {
+                Credential updatedCredential = patient.getCredential();
+                Credential existingCredential = existingPatient.getCredential();
+                if (existingCredential == null) {
+                    updatedCredential.setPatient(existingPatient);
+                    existingPatient.setCredential(updatedCredential);
+                    em.persist(updatedCredential);
+                } else {
+                    existingCredential.setUsername(updatedCredential.getUsername());
+                    existingCredential.setPassword(updatedCredential.getPassword());
+                }
+            }
+
+            tx.commit();
+        } catch (RuntimeException e) {
+            if (tx.isActive()) {
+                tx.rollback();
+            }
+            log.error("Could not update patient", e);
+            if (e instanceof DatabaseError databaseError) {
+                throw databaseError;
+            }
+            throw new DatabaseError(Constants.DATABASE_ERROR, e);
+        } finally {
+            if (em != null) em.close();
+        }
     }
 
     @Override
     public void delete(int id, boolean confirmation) {
+        EntityManager em = jpaUtil.getEntityManager();
+        EntityTransaction tx = em.getTransaction();
 
+        try {
+            tx.begin();
+
+            Patient patient = em.find(Patient.class, id);
+            if (patient == null) {
+                throw new DatabaseError(Constants.NO_PATIENT_ERROR);
+            }
+
+            Long medicalRecordCount = em.createQuery(
+                            "SELECT COUNT(m) FROM MedicalRecord m WHERE m.patient.id = :patientId",
+                            Long.class)
+                    .setParameter("patientId", id)
+                    .getSingleResult();
+
+            if (medicalRecordCount > 0 && !confirmation) {
+                tx.rollback();
+                return;
+            }
+
+            em.remove(em.merge(patient));
+            tx.commit();
+        } catch (RuntimeException e) {
+            if (tx.isActive()) {
+                tx.rollback();
+            }
+            log.error("Could not delete patient", e);
+            if (e instanceof DatabaseError databaseError) {
+                throw databaseError;
+            }
+            throw new DatabaseError(Constants.DATABASE_ERROR);
+        } finally {
+            em.close();
+        }
     }
 
     @Override
@@ -93,8 +162,4 @@ public class JPAPatientRepository implements PatientRepository {
         }
     }
 
-    @Override
-    public void restore(Patient patient, List<MedicalRecord> records, List<Appointment> appointments, List<PatientPayment> payments) {
-
-    }
 }

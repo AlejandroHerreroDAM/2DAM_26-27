@@ -44,11 +44,13 @@ public class MedlRecordUI {
         }
     }
 
-    public void updateMedicalRecord(MedRecordDTO medRecordDTO) {
+    public boolean updateMedicalRecord(MedRecordDTO medRecordDTO) {
         try {
             medRecordService.updateMedicalRecord(medRecordDTO);
+            return true;
         } catch (DatabaseError dbe) {
             Logger.getLogger(MedlRecordUI.class.getName()).log(Level.SEVERE, null, dbe);
+            return false;
         } catch (Exception e) {
             Logger.getLogger(MedlRecordUI.class.getName()).log(Level.SEVERE, null, e);
             throw new AppError(Constants.APP_ERROR);

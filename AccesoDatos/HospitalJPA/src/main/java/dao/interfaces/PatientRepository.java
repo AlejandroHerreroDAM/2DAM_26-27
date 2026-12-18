@@ -14,5 +14,4 @@ public interface PatientRepository {
     void delete(int id,boolean confirmation);
     List<Appointment> getAppointmentsByPatient(int patientId);
     List<PatientPayment> getPaymentsByPatient(int patientId);
-    void restore(Patient patient, List<MedicalRecord> records, List<Appointment> appointments, List<PatientPayment> payments);
 }
